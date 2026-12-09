@@ -9,20 +9,31 @@
     "ngx-pk-ui": {
       "projectType": "library",
       "root": "projects/ngx-pk-ui",
-      "sourceRoot": "projects/ngx-pk-ui/src",
+      "sourceRoot": "projects/ngx-pk-ui",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/ngx-pk-ui/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ngx-pk-ui/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/ngx-pk-ui/tsconfig.lib.json",
+            "outputPath": "dist/ngx-pk-ui",
+            "assets": [
+              {
+                "input": "projects/ngx-pk-ui/src/styles",
+                "glob": "**/*",
+                "output": "styles"
+              }
+            ]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",

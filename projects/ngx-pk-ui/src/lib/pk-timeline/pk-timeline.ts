@@ -4,7 +4,6 @@ import { PkTimelineItem } from './pk-timeline-item';
 @Component({
   selector: 'pk-timeline',
   standalone: true,
-  imports: [PkTimelineItem],
   styleUrl: './pk-timeline.css',
   host: {
     class: 'pk-timeline',

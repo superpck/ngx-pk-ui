@@ -1,6 +1,5 @@
 import { Component, input, output, signal, computed, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgStyle } from '@angular/common';
 import type { PkCalendarEvent, PkCalendarAttachment, PkEventType, PkEventPriority } from './pk-calendar.model';
 import { type PkLocale } from '../pk-locale/pk-locale.model';
 
@@ -25,7 +24,7 @@ const PRESET_COLORS = [
 @Component({
   selector: 'pk-calendar-form',
   standalone: true,
-  imports: [FormsModule, NgStyle],
+  imports: [FormsModule],
   templateUrl: './pk-calendar-form.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './pk-calendar-form.css',
