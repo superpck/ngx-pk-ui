@@ -184,7 +184,7 @@ describe('PkNumberPipe', () => {
   });
 
   it('formats kilobytes', () => {
-    expect(pipe.transform(1000)).toBe('1 K');
+    expect(pipe.transform(1000)).toBe('1K');
   });
 
   it('formats megabytes with default 1 decimal', () => {

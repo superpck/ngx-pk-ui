@@ -4,10 +4,22 @@ All notable changes to **ngx-pk-ui** are documented here.
 
 ---
 
-## Unreleased
+## [3.1.0] — 2026-12-09
+
+### Changed
+- **Angular 22.3**: workspace dependencies updated to `@angular/* ^22.3.2`, `@angular/cli` / `@angular/build ^22.3.0`, `ng-packagr ^22.3.0`. Library `peerDependencies` (`^22.0.0`) are unchanged.
+- **Build**: library is now built with the `@angular/build:library` builder (`ng build ngx-pk-ui`); output is still `dist/ngx-pk-ui`, including `styles/`.
+- Library `package.json` now declares `exports` and no longer lists `tslib` under `dependencies` (the built bundle does not import it).
+- `peerDependencies` now also declare `@angular/forms` and `@angular/router` (`^22.0.0`), which the library already imports (form controls, `routerLink`).
+
+### Fixed
+- **`pk-timeline`**: removed unused `imports` entry (NG8113 build warning).
+- **`pk-calendar`**: removed unused `NgStyle` import from the internal form component (NG8113 build warning).
+- **`pk-pipes`**: corrected the `pkNumber` kilobyte unit test to expect `'1K'` (pipe output is unchanged).
 
 ### Security
 - Updated vulnerable development dependencies. Vite is temporarily overridden to a patched 8.3.x release because Angular's build package pins an older version.
+- Removed the accidentally added `npm` package from `dependencies`, which was the source of all remaining `npm audit` findings. `npm audit` now reports 0 vulnerabilities.
 
 ---
 

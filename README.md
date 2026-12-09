@@ -1,4 +1,4 @@
-# ngx-pk-ui 3.0.0
+# ngx-pk-ui 3.1.0
 An Angular 22 component library providing UI components and CSS utilities.
 
 - **Angular**: `^22.0.0`
